@@ -121,7 +121,10 @@ export function StatsDashboard({
                 <Tooltip 
                   cursor={{ fill: '#f8fafc' }} 
                   contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                  formatter={(value: number) => [`${value.toLocaleString()}원`, '매출']}
+                  formatter={(value: any) => {
+                    const num = typeof value === 'number' ? value : Number(value) || 0;
+                    return [`${num.toLocaleString()}원`, '매출'];
+                  }}
                 />
                 <Bar dataKey="매출" fill="#4f46e5" radius={[4, 4, 0, 0]} barSize={40} />
               </BarChart>
@@ -151,7 +154,7 @@ export function StatsDashboard({
                   ))}
                 </Pie>
                 <Tooltip 
-                  formatter={(value: number, name: string, props: any) => [
+                  formatter={(value: any, name: any, props: any) => [
                     `${value}건 (매출: ${props.payload.revenue.toLocaleString()}원)`, 
                     name
                   ]}
